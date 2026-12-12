@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Catalogo Sculture &amp; Rilievi — Contatti Diretti</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap');
@@ -24,32 +25,30 @@
 
   body {
     font-family: 'Inter', sans-serif;
-    background-color: #E5E0D8;
+    background-color: var(--bg-page);
     color: var(--ink-main);
-    font-size: 9.5pt;
-    line-height: 1.45;
+    font-size: 16px;
+    line-height: 1.55;
+    padding: 16px;
   }
 
-  .page {
-    width: 210mm;
-    min-height: 297mm;
-    background: var(--bg-page);
-    margin: 10mm auto;
-    padding: 14mm 16mm;
-    position: relative;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    page-break-after: always;
+  .container {
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
   }
 
   .top-bar {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1.5px solid var(--terracotta);
-    padding-bottom: 6px;
-    margin-bottom: 14px;
-    font-size: 7.5pt;
-    letter-spacing: 1.5px;
+    gap: 8px;
+    border-bottom: 2px solid var(--terracotta);
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+    font-size: 12px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
     color: var(--terracotta);
     font-weight: 600;
@@ -64,157 +63,162 @@
   .hero {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-left: 4px solid var(--terracotta);
-    padding: 18px 22px;
-    margin-bottom: 16px;
+    border-left: 5px solid var(--terracotta);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 4px;
   }
 
   .hero-kicker {
-    font-size: 7.5pt;
+    font-size: 12px;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     color: var(--terracotta);
     font-weight: 600;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
 
   .hero h1 {
-    font-size: 24pt;
-    line-height: 1.1;
-    margin-bottom: 8px;
+    font-size: 30px;
+    line-height: 1.15;
+    margin-bottom: 10px;
   }
 
   .hero p {
     color: var(--ink-muted);
-    font-size: 9.5pt;
+    font-size: 15.5px;
+    line-height: 1.55;
   }
 
   .opera-card {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    padding: 12px 15px;
-    margin-bottom: 12px;
-    page-break-inside: avoid;
+    padding: 18px;
+    margin-bottom: 18px;
+    border-radius: 4px;
   }
 
   .opera-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: 12px;
+    gap: 8px;
     border-bottom: 1px solid var(--border-subtle);
-    padding-bottom: 4px;
-    margin-bottom: 6px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
   }
 
   .opera-title {
-    font-size: 14.5pt;
-    line-height: 1.15;
+    font-size: 24px;
+    line-height: 1.2;
   }
 
   .opera-tag {
-    font-size: 7pt;
-    letter-spacing: 1.2px;
+    font-size: 12px;
+    letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--terracotta);
     font-weight: 600;
-    white-space: nowrap;
   }
 
   .opera-specs {
-    font-size: 8pt;
+    font-size: 14px;
     color: var(--ink-muted);
-    border-left: 2px solid var(--terracotta);
-    padding-left: 8px;
-    margin-bottom: 9px;
+    border-left: 3px solid var(--terracotta);
+    padding-left: 10px;
+    margin-bottom: 14px;
   }
 
   .opera-body {
     display: flex;
+    flex-direction: column;
     gap: 14px;
-    align-items: flex-start;
   }
 
   .photo-row {
-    display: flex;
-    gap: 8px;
-    flex-shrink: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
   }
 
   .photo-box {
-    width: 118px;
     background: var(--bg-page);
     border: 1px solid var(--border-subtle);
-    padding: 4px;
-  }
-
-  .photo-box.wide {
-    width: 210px;
+    padding: 6px;
+    border-radius: 3px;
   }
 
   .photo-box img {
     width: 100%;
-    height: 118px;
+    height: 230px;
     object-fit: cover;
     display: block;
-  }
-
-  .photo-box.wide img {
-    height: 115px;
+    border-radius: 2px;
   }
 
   .caption {
-    font-size: 6.8pt;
+    font-size: 13px;
     color: var(--ink-muted);
-    margin-top: 3px;
-    line-height: 1.2;
+    margin-top: 6px;
+    text-align: center;
   }
 
   .opera-desc {
-    font-size: 8.8pt;
+    font-size: 15.5px;
     color: var(--ink-main);
-    text-align: justify;
+    line-height: 1.55;
   }
 
   .promo-box {
     background: var(--terracotta-soft);
     border: 1px solid #D5C4BA;
-    border-left: 4px solid var(--terracotta);
-    padding: 12px 16px;
-    margin-bottom: 14px;
+    border-left: 5px solid var(--terracotta);
+    padding: 18px;
+    margin-bottom: 20px;
+    border-radius: 4px;
   }
 
   .promo-box h3 {
-    font-size: 13pt;
+    font-size: 22px;
     color: var(--terracotta);
-    margin-bottom: 4px;
+    margin-bottom: 8px;
   }
 
   .promo-box p {
-    font-size: 8.6pt;
-    margin-bottom: 4px;
+    font-size: 15px;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
   }
 
   table {
     width: 100%;
+    min-width: 520px;
     border-collapse: collapse;
-    background: var(--bg-card);
-    font-size: 8.5pt;
-    margin-bottom: 12px;
+    font-size: 14.5px;
   }
 
   th {
     background: var(--ink-main);
     color: #FFFFFF;
     text-align: left;
-    padding: 7px 10px;
-    font-size: 7.5pt;
-    letter-spacing: 1px;
+    padding: 10px 12px;
+    font-size: 12px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
   }
 
   td {
-    padding: 7px 10px;
+    padding: 10px 12px;
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -229,20 +233,20 @@
   }
 
   .commercial-notes {
-    font-size: 7.5pt;
+    font-size: 13.5px;
     color: var(--ink-muted);
-    line-height: 1.45;
-    margin-bottom: 10px;
+    line-height: 1.5;
+    margin-bottom: 18px;
   }
 
   .footer-contacts {
-    border-top: 1.5px solid var(--terracotta);
-    padding-top: 10px;
+    border-top: 2px solid var(--terracotta);
+    padding-top: 14px;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    font-size: 8.2pt;
+    gap: 10px;
+    font-size: 15px;
     color: var(--ink-main);
   }
 
@@ -252,22 +256,39 @@
     font-weight: 600;
   }
 
-  @media print {
-    body { background: none; }
-    .page {
-      margin: 0;
-      box-shadow: none;
-      width: 100%;
-      min-height: auto;
-      padding: 10mm 12mm;
+  @media (min-width: 720px) {
+    body {
+      padding: 28px 20px;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+    }
+
+    .opera-body {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    .photo-row {
+      width: 340px;
+      flex-shrink: 0;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .photo-box img {
+      height: 165px;
+    }
+
+    .opera-desc {
+      flex: 1;
     }
   }
 </style>
 </head>
 <body>
 
-  <!-- PAGINA 1 -->
-  <div class="page">
+  <div class="container">
     <div class="top-bar">
       <span>Selezione Scultura &amp; Arredo</span>
       <span>Ordini &amp; Info: +39 329 292 0646</span>
@@ -344,14 +365,6 @@
         <p class="opera-desc">Rappresentazione dinamica del giovane Dioniso colto nell'atto di protendersi verso un grappolo d'uva tra foglie di vite finemente scolpite. La silhouette slanciata e la profondità contenuta (11 cm) lo rendono perfetto per scaffalature, tavoli d'assaggio o vetrine.</p>
       </div>
     </div>
-  </div>
-
-  <!-- PAGINA 2 -->
-  <div class="page">
-    <div class="top-bar">
-      <span>Rilievi &amp; Listino</span>
-      <span>niccolodeangelis@libero.it</span>
-    </div>
 
     <!-- OPERA 4 -->
     <div class="opera-card">
@@ -402,7 +415,7 @@
       <div class="opera-specs">Marmo ricomposto patinato &nbsp;|&nbsp; Dimensioni: H 20 × L 43 × P 4 cm &nbsp;|&nbsp; Peso: 5 kg</div>
       <div class="opera-body">
         <div class="photo-row">
-          <div class="photo-box wide">
+          <div class="photo-box">
             <img src="1_pannello_cinghiale.jpg" alt="Pannello Caccia al Cinghiale">
             <div class="caption">Bassorilievo ispirato al Sarcofago di Alessandro</div>
           </div>
@@ -420,54 +433,56 @@
     </div>
 
     <!-- LISTINO PREZZI -->
-    <table>
-      <thead>
-        <tr>
-          <th>Opera</th>
-          <th>Dimensioni</th>
-          <th>Peso</th>
-          <th>Prezzo</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Bacco portaoggetti</strong></td>
-          <td>H 29 × L 26 × P 28 cm</td>
-          <td>8,5 kg</td>
-          <td class="price">€ 135,00</td>
-        </tr>
-        <tr>
-          <td><strong>Bacco sorridente</strong></td>
-          <td>H 30 × L 21 × P 12 cm</td>
-          <td>12 kg</td>
-          <td class="price">€ 135,00</td>
-        </tr>
-        <tr>
-          <td><strong>Bacco in ginocchio</strong></td>
-          <td>H 34 × L 22 × P 11 cm</td>
-          <td>4,7 kg</td>
-          <td class="price">€ 110,00</td>
-        </tr>
-        <tr>
-          <td><strong>Marco Aurelio Policromo</strong></td>
-          <td>H 25 × L 15,5 × P 9 cm</td>
-          <td>2 kg</td>
-          <td class="price">€ 120,00</td>
-        </tr>
-        <tr>
-          <td><strong>Bocca della Verità</strong></td>
-          <td>D 24 × P 3 cm</td>
-          <td>3 kg</td>
-          <td class="price">€ 50,00</td>
-        </tr>
-        <tr>
-          <td><strong>Pannello Caccia al Cinghiale</strong></td>
-          <td>H 20 × L 43 × P 4 cm</td>
-          <td>5 kg</td>
-          <td class="price">€ 110,00</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Opera</th>
+            <th>Dimensioni</th>
+            <th>Peso</th>
+            <th>Prezzo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bacco portaoggetti</strong></td>
+            <td>H 29 × L 26 × P 28 cm</td>
+            <td>8,5 kg</td>
+            <td class="price">€ 135,00</td>
+          </tr>
+          <tr>
+            <td><strong>Bacco sorridente</strong></td>
+            <td>H 30 × L 21 × P 12 cm</td>
+            <td>12 kg</td>
+            <td class="price">€ 135,00</td>
+          </tr>
+          <tr>
+            <td><strong>Bacco in ginocchio</strong></td>
+            <td>H 34 × L 22 × P 11 cm</td>
+            <td>4,7 kg</td>
+            <td class="price">€ 110,00</td>
+          </tr>
+          <tr>
+            <td><strong>Marco Aurelio Policromo</strong></td>
+            <td>H 25 × L 15,5 × P 9 cm</td>
+            <td>2 kg</td>
+            <td class="price">€ 120,00</td>
+          </tr>
+          <tr>
+            <td><strong>Bocca della Verità</strong></td>
+            <td>D 24 × P 3 cm</td>
+            <td>3 kg</td>
+            <td class="price">€ 50,00</td>
+          </tr>
+          <tr>
+            <td><strong>Pannello Caccia al Cinghiale</strong></td>
+            <td>H 20 × L 43 × P 4 cm</td>
+            <td>5 kg</td>
+            <td class="price">€ 110,00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <div class="commercial-notes">
       <strong>IVA inclusa, fatturazione disponibile.</strong> Disponibilità su ordinazione; ritiro o spedizione da concordare (consegna diretta agevole in zona Tarquinia). Misure, pesi e patine sono indicativi e soggetti a lievi variazioni tipiche della lavorazione artigianale. Per ordini e info: <a href="tel:+393292920646" style="color:var(--ink-main);text-decoration:none;font-weight:600;">+39 329 292 0646</a> &bull; <a href="mailto:niccolodeangelis@libero.it" style="color:var(--ink-main);text-decoration:none;font-weight:600;">niccolodeangelis@libero.it</a>.
