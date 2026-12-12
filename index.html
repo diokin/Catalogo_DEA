@@ -138,27 +138,32 @@
 
   .photo-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 12px;
+    align-items: end;
   }
 
   .photo-box {
     background: var(--bg-page);
     border: 1px solid var(--border-subtle);
-    padding: 6px;
+    padding: 8px;
     border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .photo-box img {
     width: 100%;
-    height: 230px;
-    object-fit: cover;
+    height: auto;
+    max-height: 190px;
+    object-fit: contain;
     display: block;
     border-radius: 2px;
   }
 
   .caption {
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--ink-muted);
     margin-top: 6px;
     text-align: center;
@@ -271,13 +276,13 @@
     }
 
     .photo-row {
-      width: 340px;
+      width: 320px;
       flex-shrink: 0;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     }
 
     .photo-box img {
-      height: 165px;
+      max-height: 145px;
     }
 
     .opera-desc {
