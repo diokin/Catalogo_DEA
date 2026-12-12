@@ -138,7 +138,7 @@
 
   .photo-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 12px;
     align-items: end;
   }
@@ -151,22 +151,36 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    cursor: zoom-in;
+    transition: border-color 0.2s ease;
+  }
+
+  .photo-box:hover {
+    border-color: var(--terracotta);
   }
 
   .photo-box img {
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     height: auto;
-    max-height: 190px;
+    max-height: 220px;
     object-fit: contain;
     display: block;
     border-radius: 2px;
   }
 
   .caption {
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--ink-muted);
     margin-top: 6px;
     text-align: center;
+  }
+
+  .caption span {
+    display: block;
+    font-size: 11px;
+    color: var(--terracotta);
+    margin-top: 1px;
   }
 
   .opera-desc {
@@ -261,6 +275,53 @@
     font-weight: 600;
   }
 
+  /* Lightbox a tutto schermo al clic */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 18, 16, 0.92);
+    z-index: 9999;
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lightbox img {
+    max-width: 95vw;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 2px solid #FFFFFF;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  .lightbox-caption {
+    color: #F7F4EF;
+    font-size: 14px;
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+  }
+
   @media (min-width: 720px) {
     body {
       padding: 28px 20px;
@@ -276,13 +337,13 @@
     }
 
     .photo-row {
-      width: 320px;
+      width: 340px;
       flex-shrink: 0;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
     }
 
     .photo-box img {
-      max-height: 145px;
+      max-height: 170px;
     }
 
     .opera-desc {
@@ -315,12 +376,12 @@
       <div class="opera-body">
         <div class="photo-row">
           <div class="photo-box">
-            <img src="Bacco portaoggetti 1.jpg" alt="Bacco portaoggetti frontale">
-            <div class="caption">Vista frontale</div>
+            <img src="Bacco portaoggetti 1.jpg" alt="Bacco portaoggetti — Vista frontale">
+            <div class="caption">Vista frontale<span>Tocca per ingrandire</span></div>
           </div>
           <div class="photo-box">
-            <img src="Bacco portaoggetti 2.jpg" alt="Bacco portaoggetti profilo">
-            <div class="caption">Profilo laterale</div>
+            <img src="Bacco portaoggetti 2.jpg" alt="Bacco portaoggetti — Profilo laterale">
+            <div class="caption">Profilo laterale<span>Tocca per ingrandire</span></div>
           </div>
         </div>
         <p class="opera-desc">Scultura conviviale dalle fattezze classiche che unisce presenza scenica e funzionalità. Ideale sul bancone degustazione per accogliere tappi in sughero selezionati, cavatappi d'epoca o biglietti da visita del locale, diventando immediatamente un punto di conversazione per gli ospiti.</p>
@@ -337,12 +398,12 @@
       <div class="opera-body">
         <div class="photo-row">
           <div class="photo-box">
-            <img src="4_Bacco_sorridente.jpg" alt="Bacco sorridente frontale">
-            <div class="caption">Vista frontale</div>
+            <img src="4_Bacco_sorridente.jpg" alt="Bacco sorridente — Vista frontale">
+            <div class="caption">Vista frontale<span>Tocca per ingrandire</span></div>
           </div>
           <div class="photo-box">
-            <img src="3_Bacco_sorridente.jpg" alt="Bacco sorridente scorcio">
-            <div class="caption">Scorcio tre quarti</div>
+            <img src="3_Bacco_sorridente.jpg" alt="Bacco sorridente — Scorcio tre quarti">
+            <div class="caption">Scorcio tre quarti<span>Tocca per ingrandire</span></div>
           </div>
         </div>
         <p class="opera-desc">Busto espressivo del dio del vino coronato di tralci e grappoli d'uva, caratterizzato da un sorriso vivace e da una forte resa plastica. Pensato per nicchie in muratura, mensole tra le bottiglie o credenze da degustazione dove porta il calore della tradizione bacchica romana.</p>
@@ -359,12 +420,12 @@
       <div class="opera-body">
         <div class="photo-row">
           <div class="photo-box">
-            <img src="1_Bacco-in-ginocchio.jpg" alt="Bacco in ginocchio frontale">
-            <div class="caption">Vista principale</div>
+            <img src="1_Bacco-in-ginocchio.jpg" alt="Bacco in ginocchio — Vista principale">
+            <div class="caption">Vista principale<span>Tocca per ingrandire</span></div>
           </div>
           <div class="photo-box">
-            <img src="2_Bacco-in-ginocchio.jpg" alt="Bacco in ginocchio dettaglio">
-            <div class="caption">Scorcio laterale</div>
+            <img src="2_Bacco-in-ginocchio.jpg" alt="Bacco in ginocchio — Scorcio laterale">
+            <div class="caption">Scorcio laterale<span>Tocca per ingrandire</span></div>
           </div>
         </div>
         <p class="opera-desc">Rappresentazione dinamica del giovane Dioniso colto nell'atto di protendersi verso un grappolo d'uva tra foglie di vite finemente scolpite. La silhouette slanciata e la profondità contenuta (11 cm) lo rendono perfetto per scaffalature, tavoli d'assaggio o vetrine.</p>
@@ -381,8 +442,8 @@
       <div class="opera-body">
         <div class="photo-row">
           <div class="photo-box">
-            <img src="1-aurelio-policromo.jpg" alt="Marco Aurelio Policromo">
-            <div class="caption">Vista frontale</div>
+            <img src="1-aurelio-policromo.jpg" alt="Marco Aurelio Policromo — Vista frontale">
+            <div class="caption">Vista frontale<span>Tocca per ingrandire</span></div>
           </div>
         </div>
         <p class="opera-desc">Busto dell'imperatore filosofo valorizzato da un manto drappeggiato con venature purpuree, ocra e scure che richiamano i marmi policromi della statuaria imperiale romana. Conferisce autorevolezza e carattere a sale private, enoteche storiche e angoli dedicati alle grandi riserve.</p>
@@ -399,12 +460,12 @@
       <div class="opera-body">
         <div class="photo-row">
           <div class="photo-box">
-            <img src="1_bocca-della-verit-.jpg" alt="Bocca della Verità frontale">
-            <div class="caption">Vista frontale</div>
+            <img src="1_bocca-della-verit-.jpg" alt="Bocca della Verità — Vista frontale">
+            <div class="caption">Vista frontale<span>Tocca per ingrandire</span></div>
           </div>
           <div class="photo-box">
-            <img src="2_ bocca della verit .jpg" alt="Bocca della Verità profilo">
-            <div class="caption">Spessore e rilievo</div>
+            <img src="2_ bocca della verit .jpg" alt="Bocca della Verità — Spessore e rilievo">
+            <div class="caption">Spessore e rilievo<span>Tocca per ingrandire</span></div>
           </div>
         </div>
         <p class="opera-desc">Riproduzione del celeberrimo mascherone romano conservato a Santa Maria in Cosmedin. Un elemento iconico e immediatamente riconoscibile da appendere a parete, perfetto per dare personalità all'ingresso del locale o alla sala degustazione.</p>
@@ -421,8 +482,8 @@
       <div class="opera-body">
         <div class="photo-row">
           <div class="photo-box">
-            <img src="1_pannello_cinghiale.jpg" alt="Pannello Caccia al Cinghiale">
-            <div class="caption">Bassorilievo ispirato al Sarcofago di Alessandro</div>
+            <img src="1_pannello_cinghiale.jpg" alt="Pannello Caccia al Cinghiale — Bassorilievo">
+            <div class="caption">Bassorilievo ispirato al Sarcofago di Alessandro<span>Tocca per ingrandire</span></div>
           </div>
         </div>
         <p class="opera-desc">Rilievo narrativo ispirato ai capolavori della scultura ellenistico-romana. Il formato orizzontale allungato (43 cm) lo rende ideale come elemento sopra-bancone, sopra una credenza o lungo pareti in pietra e mattoni a vista.</p>
@@ -498,6 +559,37 @@
       <div>Email: <a href="mailto:niccolodeangelis@libero.it">niccolodeangelis@libero.it</a></div>
     </div>
   </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    document.querySelectorAll('.photo-box').forEach(box => {
+      box.addEventListener('click', () => {
+        const img = box.querySelector('img');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  </script>
 
 </body>
 </html>
