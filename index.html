@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Catalogo Sculture &amp; Rilievi — Contatti Diretti</title>
-<!-- 
+<!--
   NOTA INTERNA DI MEMORIA (NIKO / DEA):
   - Contatti: +39 329 292 0646 | niccolodeangelis@libero.it (nessun sito web)
   - Sconti: 5% su 2 opere, 10% su 3+ opere
@@ -15,9 +15,9 @@
     4. Marco Aurelio Policromo: '1-aurelio-policromo.jpg'
     5. Bocca della Verità: '1_bocca-della-verit-.jpg', '2_ bocca della verit .jpg'
     6. Pannello Caccia al Cinghiale: '1_pannello_cinghiale.jpg'
-    7. Stele di Salamina: 'stele-salamina.jpg' (H 53 × L 30 × P 4 cm | 11 kg | 240 €)
+    7. Stele di Salamina: '1-rilievo-stele-di-Salamina-639x1024.jpg' (H 53 × L 30 × P 4 cm | 11 kg | 240 €)
     8. I cinghialetti: 'cinghialetti.jpg' (H 17 × L 50 × P 9 cm | ~6,5 kg | 150 €)
-    9. Collezione zodiaco miniatura: 'zodiaco.jpg' (D 10 × H 10 cm | ~0,6 kg cad. | 20 € cad.)
+    9. Collezione zodiaco miniatura: 'Zodiaco1.jpg', 'Zodiaco2.jpg', 'Zodiaco3.jpg' (D 10 × H 10 cm | ~0,6 kg cad. | 20 € cad.)
 -->
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap');
@@ -153,15 +153,15 @@
 
   .photo-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
     align-items: end;
   }
 
   .photo-box {
     background: var(--bg-page);
     border: 1px solid var(--border-subtle);
-    padding: 8px;
+    padding: 7px;
     border-radius: 3px;
     display: flex;
     flex-direction: column;
@@ -182,6 +182,15 @@
     object-fit: contain;
     display: block;
     border-radius: 2px;
+  }
+
+  .photo-row.zodiac-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .photo-row.zodiac-row .photo-box img {
+    max-height: 110px;
   }
 
   .caption {
@@ -357,8 +366,17 @@
       grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
     }
 
+    .photo-row.zodiac-row {
+      width: 360px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
     .photo-box img {
       max-height: 170px;
+    }
+
+    .photo-row.zodiac-row .photo-box img {
+      max-height: 95px;
     }
 
     .opera-desc {
@@ -515,7 +533,7 @@
       <div class="opera-body">
         <div class="photo-row">
           <div class="photo-box">
-            <img src="stele-salamina.jpg" alt="Stele di Salamina — Rilievo classico">
+            <img src="1-rilievo-stele-di-Salamina-639x1024.jpg" alt="Stele di Salamina — Rilievo classico">
             <div class="caption">Rilievo frontale intero<span>Tocca per ingrandire</span></div>
           </div>
         </div>
@@ -549,10 +567,18 @@
       </div>
       <div class="opera-specs">Marmo ricomposto antichizzato &nbsp;|&nbsp; Dimensioni: Diametro 10 × H 10 cm &nbsp;|&nbsp; Peso: ~0,6 kg cad.</div>
       <div class="opera-body">
-        <div class="photo-row">
+        <div class="photo-row zodiac-row">
           <div class="photo-box">
-            <img src="zodiaco.jpg" alt="Collezione zodiaco miniatura — Selezione">
-            <div class="caption">Selezione dei segni zodiacali<span>Tocca per ingrandire</span></div>
+            <img src="Zodiaco1.jpg" alt="Collezione zodiaco miniatura — Foto 1">
+            <div class="caption">Set 1<span>Tocca per zoomare</span></div>
+          </div>
+          <div class="photo-box">
+            <img src="Zodiaco2.jpg" alt="Collezione zodiaco miniatura — Foto 2">
+            <div class="caption">Set 2<span>Tocca per zoomare</span></div>
+          </div>
+          <div class="photo-box">
+            <img src="Zodiaco3.jpg" alt="Collezione zodiaco miniatura — Foto 3">
+            <div class="caption">Set 3<span>Tocca per zoomare</span></div>
           </div>
         </div>
         <p class="opera-desc">Serie di sculture sferiche in miniatura intagliate con i rilievi dei segni dello zodiaco (Toro, Leone, Vergine, Cancro, Ariete, Gemelli, Bilancia, Pesci, Acquario e altri). Perfette come elementi da collezione, segnaposto di pregio, omaggi esclusivi o per piccoli ripiani ed espositori da bancone. Disponibili singolarmente o in set completo.</p>
