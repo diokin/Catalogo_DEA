@@ -645,4 +645,59 @@
       </table>
     </div>
 
-    <div class="commercial-
+    <div class="commercial-notes">
+      <strong>IVA inclusa, fatturazione disponibile.</strong> Disponibilità su ordinazione; ritiro o spedizione da concordare (consegna diretta agevole in zona Tarquinia). Misure, pesi e finiture sono indicativi e soggetti a lievi variazioni tipiche della lavorazione artigianale. Per ordini e info: <a href="tel:+393292920646" style="color:var(--ink-main);text-decoration:none;font-weight:600;">+39 329 292 0646</a> &bull; <a href="mailto:niccolodeangelis@libero.it" style="color:var(--ink-main);text-decoration:none;font-weight:600;">niccolodeangelis@libero.it</a>.
+    </div>
+
+    <div class="footer-contacts">
+      <div>Tel / WhatsApp: <a href="tel:+393292920646">+39 329 292 0646</a></div>
+      <div>Email: <a href="mailto:niccolodeangelis@libero.it">niccolodeangelis@libero.it</a></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close" id="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    // Paracadute automatico se su GitHub l'estensione salvata è .jpeg, .JPG o .png
+    document.querySelectorAll('.photo-box img').forEach(img => {
+      const fallbacks = ['.jpeg', '.JPG', '.JPEG', '.png'];
+      let attempt = 0;
+      const baseName = img.getAttribute('src').replace(/\.[^/.]+$/, '');
+
+      img.addEventListener('error', () => {
+        if (attempt < fallbacks.length) {
+          img.src = baseName + fallbacks[attempt++];
+        }
+      });
+    });
+
+    document.querySelectorAll('.photo-box').forEach(box => {
+      box.addEventListener('click', () => {
+        const img = box.querySelector('img');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  </script>
+
+</body>
+</html>
