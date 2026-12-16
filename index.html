@@ -6,18 +6,18 @@
 <title>Catalogo Sculture &amp; Rilievi — Contatti Diretti</title>
 <!--
   NOTA INTERNA DI MEMORIA (NIKO / DEA):
-  - Contatti: +39 329 292 0646 | niccolodeangelis@libero.it (nessun sito web)
+  - Contatti: +39 329 292 0646 | niccolodeangelis@libero.it
   - Sconti: 5% su 2 opere, 10% su 3+ opere
-  - Elenco immagini associate nel repository:
+  - File immagini nella root del repository:
     1. Bacco portaoggetti: 'Bacco portaoggetti 1.jpg', 'Bacco portaoggetti 2.jpg'
     2. Bacco sorridente: '4_Bacco_sorridente.jpg', '3_Bacco_sorridente.jpg'
     3. Bacco in ginocchio: '1_Bacco-in-ginocchio.jpg', '2_Bacco-in-ginocchio.jpg'
     4. Marco Aurelio Policromo: '1-aurelio-policromo.jpg'
     5. Bocca della Verità: '1_bocca-della-verit-.jpg', '2_ bocca della verit .jpg'
     6. Pannello Caccia al Cinghiale: '1_pannello_cinghiale.jpg'
-    7. Stele di Salamina: '1-rilievo-stele-di-Salamina-639x1024.jpg' (H 53 × L 30 × P 4 cm | 11 kg | 240 €)
-    8. I cinghialetti: 'cinghialetti.jpg' (H 17 × L 50 × P 9 cm | ~6,5 kg | 150 €)
-    9. Collezione zodiaco miniatura: 'Zodiaco1.jpg', 'Zodiaco2.jpg', 'Zodiaco3.jpg' (D 10 × H 10 cm | ~0,6 kg cad. | 20 € cad.)
+    7. Stele di Salamina: 'stele-salamina.jpg'
+    8. I cinghialetti: 'cinghialetti.jpg'
+    9. Collezione zodiaco miniatura: 'Zodiaco1.jpg', 'Zodiaco2.jpg', 'Zodiaco3.jpg'
 -->
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap');
@@ -154,14 +154,14 @@
   .photo-row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 10px;
+    gap: 12px;
     align-items: end;
   }
 
   .photo-box {
     background: var(--bg-page);
     border: 1px solid var(--border-subtle);
-    padding: 7px;
+    padding: 8px;
     border-radius: 3px;
     display: flex;
     flex-direction: column;
@@ -182,15 +182,6 @@
     object-fit: contain;
     display: block;
     border-radius: 2px;
-  }
-
-  .photo-row.zodiac-row {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-
-  .photo-row.zodiac-row .photo-box img {
-    max-height: 110px;
   }
 
   .caption {
@@ -363,20 +354,11 @@
     .photo-row {
       width: 340px;
       flex-shrink: 0;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-    }
-
-    .photo-row.zodiac-row {
-      width: 360px;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
     }
 
     .photo-box img {
       max-height: 170px;
-    }
-
-    .photo-row.zodiac-row .photo-box img {
-      max-height: 95px;
     }
 
     .opera-desc {
@@ -533,8 +515,8 @@
       <div class="opera-body">
         <div class="photo-row">
           <div class="photo-box">
-            <img src="1-rilievo-stele-di-Salamina-639x1024.jpg" alt="Stele di Salamina — Rilievo classico">
-            <div class="caption">Rilievo frontale intero<span>Tocca per ingrandire</span></div>
+            <img src="stele-salamina.jpg" alt="Stele di Salamina — Rilievo classico">
+            <div class="caption">Vista frontale<span>Tocca per ingrandire</span></div>
           </div>
         </div>
         <p class="opera-desc">Solenne e maestoso rilievo d'ispirazione greca classica raffigurante due guerrieri di Salamina, uno con mantello e spada e l'altro con armatura, scudo rotondo e lancia. Una presenza plastica di grande autorevolezza e spessore, ideale per sale d'onore, pareti in pietra, ingressi o spazi dal forte impatto storico e decorativo.</p>
@@ -552,7 +534,7 @@
         <div class="photo-row">
           <div class="photo-box">
             <img src="cinghialetti.jpg" alt="I cinghialetti — Gruppo scultoreo">
-            <div class="caption">Composizione dinamica<span>Tocca per ingrandire</span></div>
+            <div class="caption">Vista frontale<span>Tocca per ingrandire</span></div>
           </div>
         </div>
         <p class="opera-desc">Scultura narrativa e dinamica che ritrae una scrofa di cinghiale in corsa seguita dai suoi piccoli tra la vegetazione spontanea, finemente modellata. Il formato orizzontale (50 cm) e lo spessore contenuto (9 cm) la rendono ottimale per mensole, credenze, banconi rustici, locande e trattorie legate alla tradizione del territorio.</p>
@@ -567,18 +549,18 @@
       </div>
       <div class="opera-specs">Marmo ricomposto antichizzato &nbsp;|&nbsp; Dimensioni: Diametro 10 × H 10 cm &nbsp;|&nbsp; Peso: ~0,6 kg cad.</div>
       <div class="opera-body">
-        <div class="photo-row zodiac-row">
+        <div class="photo-row">
           <div class="photo-box">
-            <img src="Zodiaco1.jpg" alt="Collezione zodiaco miniatura — Foto 1">
-            <div class="caption">Set 1<span>Tocca per zoomare</span></div>
+            <img src="Zodiaco1.jpg" alt="Collezione zodiaco miniatura — Set 1">
+            <div class="caption">Set 1<span>Tocca per ingrandire</span></div>
           </div>
           <div class="photo-box">
-            <img src="Zodiaco2.jpg" alt="Collezione zodiaco miniatura — Foto 2">
-            <div class="caption">Set 2<span>Tocca per zoomare</span></div>
+            <img src="Zodiaco2.jpg" alt="Collezione zodiaco miniatura — Set 2">
+            <div class="caption">Set 2<span>Tocca per ingrandire</span></div>
           </div>
           <div class="photo-box">
-            <img src="Zodiaco3.jpg" alt="Collezione zodiaco miniatura — Foto 3">
-            <div class="caption">Set 3<span>Tocca per zoomare</span></div>
+            <img src="Zodiaco3.jpg" alt="Collezione zodiaco miniatura — Set 3">
+            <div class="caption">Set 3<span>Tocca per ingrandire</span></div>
           </div>
         </div>
         <p class="opera-desc">Serie di sculture sferiche in miniatura intagliate con i rilievi dei segni dello zodiaco (Toro, Leone, Vergine, Cancro, Ariete, Gemelli, Bilancia, Pesci, Acquario e altri). Perfette come elementi da collezione, segnaposto di pregio, omaggi esclusivi o per piccoli ripiani ed espositori da bancone. Disponibili singolarmente o in set completo.</p>
@@ -663,46 +645,4 @@
       </table>
     </div>
 
-    <div class="commercial-notes">
-      <strong>IVA inclusa, fatturazione disponibile.</strong> Disponibilità su ordinazione; ritiro o spedizione da concordare (consegna diretta agevole in zona Tarquinia). Misure, pesi e finiture sono indicativi e soggetti a lievi variazioni tipiche della lavorazione artigianale. Per ordini e info: <a href="tel:+393292920646" style="color:var(--ink-main);text-decoration:none;font-weight:600;">+39 329 292 0646</a> &bull; <a href="mailto:niccolodeangelis@libero.it" style="color:var(--ink-main);text-decoration:none;font-weight:600;">niccolodeangelis@libero.it</a>.
-    </div>
-
-    <div class="footer-contacts">
-      <div>Tel / WhatsApp: <a href="tel:+393292920646">+39 329 292 0646</a></div>
-      <div>Email: <a href="mailto:niccolodeangelis@libero.it">niccolodeangelis@libero.it</a></div>
-    </div>
-  </div>
-
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox">
-    <span class="lightbox-close" id="lightbox-close">&times;</span>
-    <img id="lightbox-img" src="" alt="">
-    <div class="lightbox-caption" id="lightbox-caption"></div>
-  </div>
-
-  <script>
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxCaption = document.getElementById('lightbox-caption');
-
-    document.querySelectorAll('.photo-box').forEach(box => {
-      box.addEventListener('click', () => {
-        const img = box.querySelector('img');
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightboxCaption.textContent = img.alt;
-        lightbox.classList.add('open');
-      });
-    });
-
-    lightbox.addEventListener('click', () => {
-      lightbox.classList.remove('open');
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') lightbox.classList.remove('open');
-    });
-  </script>
-
-</body>
-</html>
+    <div class="commercial-
